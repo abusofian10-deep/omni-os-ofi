@@ -1,25 +1,153 @@
-@import "./fonts/fonts-offline.css";
+@import "tailwindcss";
 
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #000000;
-  color: #FFFFFF;
-  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-  overflow: hidden;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  :root {
+    --color-core-navy: #00203F;
+    --color-neon-mint: #36ECDE;
+    --color-soft-gray: #E6E9EC;
+    --color-graphite: #2F2F2F;
+    --color-white: #FFFFFF;
+    --color-mint-dark: #0B6B65;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #FFFFFF;
+    color: #2F2F2F;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* CRITICAL ARABIC FONT & LIGATURE FIX: ZERO LETTER DETACHMENT */
+  [dir="rtl"],
+  [dir="rtl"] * {
+    font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif !important;
+    letter-spacing: 0 !important;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] .kpi-value,
+  [dir="rtl"] .font-arabic-heading,
+  [dir="rtl"] header nav button,
+  [dir="rtl"] header nav button span {
+    font-family: 'Cairo', sans-serif !important;
+    letter-spacing: 0 !important;
+  }
+
+  [dir="ltr"] {
+    direction: ltr;
+    text-align: left;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  [dir="ltr"] h1,
+  [dir="ltr"] h2,
+  [dir="ltr"] h3,
+  [dir="ltr"] h4,
+  [dir="ltr"] h5,
+  [dir="ltr"] h6 {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
 }
 
-[dir="rtl"] {
-  direction: rtl;
-  text-align: right;
-  letter-spacing: 0 !important;
+/* Typography Classes */
+.font-arabic {
+  font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif !important;
 }
 
-.font-cairo {
-  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+.font-arabic-heading {
+  font-family: 'Cairo', sans-serif !important;
 }
 
-.font-tajawal {
-  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+.font-english {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Tabular numbers solely for numeric codes & prices */
+.font-mono-numbers {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Modern SaaS Surfaces */
+.bg-core-navy {
+  background-color: #00203F;
+}
+
+.text-core-navy {
+  color: #00203F;
+}
+
+.border-core-navy {
+  border-color: #00203F;
+}
+
+.bg-neon-mint {
+  background-color: #36ECDE;
+}
+
+.text-neon-mint {
+  color: #36ECDE;
+}
+
+.border-neon-mint {
+  border-color: #36ECDE;
+}
+
+.bg-soft-gray {
+  background-color: #E6E9EC;
+}
+
+.text-graphite {
+  color: #2F2F2F;
+}
+
+.border-soft-gray {
+  border-color: #E6E9EC;
+}
+
+/* High Contrast CTA Button */
+.btn-neon-mint {
+  background-color: #36ECDE;
+  color: #00203F;
+  font-weight: 700;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-neon-mint:hover {
+  background-color: #25d8cb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(54, 236, 222, 0.35);
+}
+
+/* Clean SaaS Cards */
+.saas-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E6E9EC;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 32, 63, 0.04);
+}
+
+.saas-card:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 4px 10px rgba(0, 32, 63, 0.06);
 }

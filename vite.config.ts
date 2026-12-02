@@ -1,10 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
 // Standalone Web Proposal Microsite — works locally & on GitHub Pages subpath
 export default defineConfig({
-  base: './',
-  plugins: [react()],
+  base: '/omni-os-ofi/',
+  plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
     open: true,
@@ -16,3 +17,4 @@ export default defineConfig({
     },
   },
 });
+

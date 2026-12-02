@@ -1,12 +1,14 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ProposalApp } from './ProposalApp';
+import './index.css';
+import { App } from './App';
 
 const root = document.getElementById('proposal-root');
 if (root) {
   createRoot(root).render(
     <StrictMode>
-      <ProposalApp />
+      <App />
     </StrictMode>
   );
 }
+
