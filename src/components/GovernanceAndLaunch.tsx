@@ -261,7 +261,7 @@ export function GovernanceAndLaunch({ lang, theme = 'dark' }: GovernanceAndLaunc
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg border text-xs sm:text-sm font-extrabold ${
               isDark
                 ? 'bg-[#36ECDE]/15 border-[#36ECDE]/50 text-[#36ECDE]'
-                : 'bg-[#00203F]/5 border-[#00203F]/30 text-[#00203F]'
+                : 'bg-[#CCFBF1] border-[#0F766E]/35 text-[#0F766E]'
             }`}
           >
             <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -459,7 +459,7 @@ export function GovernanceAndLaunch({ lang, theme = 'dark' }: GovernanceAndLaunc
             >
               <div
                 className={`flex items-center gap-2 mb-2 font-bold text-sm ${
-                  isDark ? 'text-amber-400' : 'text-amber-700'
+                  isDark ? 'text-amber-400' : 'text-[#92400E]'
                 }`}
               >
                 <FileText className="w-4 h-4" />
@@ -511,7 +511,7 @@ export function GovernanceAndLaunch({ lang, theme = 'dark' }: GovernanceAndLaunc
           <div className="text-center max-w-2xl mx-auto mb-8">
             <span
               className={`text-xs font-bold uppercase block mb-1 ${
-                isDark ? 'text-[#36ECDE]' : 'text-[#0B6B65]'
+                isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'
               }`}
             >
               {isAr ? 'الاستدامة والشراكة التشغيلية بعد الإطلاق' : 'Post-Launch Operational Partnership'}
@@ -549,7 +549,7 @@ export function GovernanceAndLaunch({ lang, theme = 'dark' }: GovernanceAndLaunc
                     >
                       {isAr ? '١. الدعم الفني والصيانة المستمرة' : '1. Ongoing Technical Support & Maintenance'}
                     </h4>
-                    <p className={`text-[11px] font-semibold ${isDark ? 'text-[#36ECDE]' : 'text-[#0B6B65]'}`}>
+                    <p className={`text-[11px] font-semibold ${isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}`}>
                       {isAr ? 'بنية تقنية مؤمّنة واستقرار تشغيلي على مدار الساعة' : '24/7 Secured Infrastructure & Continuous Reliability'}
                     </p>
                   </div>
@@ -591,7 +591,7 @@ export function GovernanceAndLaunch({ lang, theme = 'dark' }: GovernanceAndLaunc
                     <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed">
                       <CheckCircle2
                         className={`w-4 h-4 shrink-0 mt-0.5 ${
-                          isDark ? 'text-[#36ECDE]' : 'text-[#0B6B65]'
+                          isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'
                         }`}
                       />
                       <span className={isDark ? 'text-[#E6E9EC]' : 'text-[#2F2F2F]'}>
@@ -607,13 +607,13 @@ export function GovernanceAndLaunch({ lang, theme = 'dark' }: GovernanceAndLaunc
 
               <div
                 className={`pt-3 border-t flex flex-wrap gap-2 text-[11px] font-semibold ${
-                  isDark ? 'border-white/10 text-[#36ECDE]' : 'border-[#E6E9EC] text-[#00203F]'
+                  isDark ? 'border-white/10 text-[#36ECDE]' : 'border-[#E6E9EC] text-[#0F766E]'
                 }`}
               >
-                <span className={`px-2.5 py-1 rounded ${isDark ? 'bg-white/10' : 'bg-[#E6E9EC]'}`}>
+                <span className={`px-2.5 py-1 rounded ${isDark ? 'bg-white/10' : 'bg-[#CCFBF1]'}`}>
                   {isAr ? 'استضافة 24/7 + نسخ يومي تلقائي' : '24/7 Hosting + Daily Backups'}
                 </span>
-                <span className={`px-2.5 py-1 rounded ${isDark ? 'bg-white/10' : 'bg-[#E6E9EC]'}`}>
+                <span className={`px-2.5 py-1 rounded ${isDark ? 'bg-white/10' : 'bg-[#CCFBF1]'}`}>
                   {isAr ? 'أمان الصلاحيات + تطوير مرن' : 'Security Governance + Agile Updates'}
                 </span>
               </div>
@@ -640,7 +640,7 @@ export function GovernanceAndLaunch({ lang, theme = 'dark' }: GovernanceAndLaunc
                     >
                       {isAr ? '٢. الإشراف الميداني والمتابعة الدورية من Omni Turnkey' : '2. Ongoing Field Supervision by Omni Turnkey'}
                     </h4>
-                    <p className={`text-[11px] font-semibold ${isDark ? 'text-[#36ECDE]' : 'text-[#0B6B65]'}`}>
+                    <p className={`text-[11px] font-semibold ${isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}`}>
                       {isAr ? 'متابعة تشغيلية بدوام جزئي ومراجعة شهرية للأداء والربحية' : 'Part-Time On-Ground Follow-up & Monthly Executive Reviews'}
                     </p>
                   </div>
@@ -676,7 +676,7 @@ export function GovernanceAndLaunch({ lang, theme = 'dark' }: GovernanceAndLaunc
                     <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-[13px] leading-relaxed">
                       <CheckCircle2
                         className={`w-4 h-4 shrink-0 mt-0.5 ${
-                          isDark ? 'text-[#36ECDE]' : 'text-[#0B6B65]'
+                          isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'
                         }`}
                       />
                       <span className={isDark ? 'text-[#E6E9EC]' : 'text-[#2F2F2F]'}>
@@ -692,13 +692,13 @@ export function GovernanceAndLaunch({ lang, theme = 'dark' }: GovernanceAndLaunc
 
               <div
                 className={`pt-3 border-t flex flex-wrap gap-2 text-[11px] font-semibold ${
-                  isDark ? 'border-white/10 text-[#36ECDE]' : 'border-[#E6E9EC] text-[#00203F]'
+                  isDark ? 'border-white/10 text-[#36ECDE]' : 'border-[#E6E9EC] text-[#0F766E]'
                 }`}
               >
-                <span className={`px-2.5 py-1 rounded ${isDark ? 'bg-white/10' : 'bg-[#E6E9EC]'}`}>
+                <span className={`px-2.5 py-1 rounded ${isDark ? 'bg-white/10' : 'bg-[#CCFBF1]'}`}>
                   {isAr ? 'دوام جزئي + زيارات منتظمة ومتابعة يومية' : 'Part-Time Presence + Daily Follow-up'}
                 </span>
-                <span className={`px-2.5 py-1 rounded ${isDark ? 'bg-white/10' : 'bg-[#E6E9EC]'}`}>
+                <span className={`px-2.5 py-1 rounded ${isDark ? 'bg-white/10' : 'bg-[#CCFBF1]'}`}>
                   {isAr ? 'جلسة شهرية مع الملاك وتدريب المستجدين' : 'Monthly Owner Review + Onboarding'}
                 </span>
               </div>

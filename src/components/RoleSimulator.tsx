@@ -265,8 +265,19 @@ export function RoleSimulator({
     ? 'bg-[#001529] border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-[#36ECDE]'
     : 'bg-white border border-[#E6E9EC] text-[#00203F] focus:outline-none focus:ring-2 focus:ring-[#00203F]';
   const headingCls = isDark ? 'text-white' : 'text-[#00203F]';
-  const mutedCls = isDark ? 'text-white/60' : 'text-slate-500';
+  const mutedCls = isDark ? 'text-white/60' : 'text-slate-600';
   const dividerCls = isDark ? 'border-white/10' : 'border-[#E6E9EC]';
+  const primaryBtnCls = isDark
+    ? 'bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F]'
+    : 'bg-[#0F766E] hover:bg-[#115E59] text-white';
+  const accentTextCls = isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]';
+  const accentSoftBoxCls = isDark
+    ? 'bg-[#36ECDE]/15 border-[#36ECDE]/50'
+    : 'bg-[#CCFBF1]/70 border-[#0F766E]/35';
+  const amberSoftBoxCls = isDark
+    ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+    : 'bg-[#FEF3C7] border-amber-500/60 text-[#92400E]';
+  const amberTextCls = isDark ? 'text-amber-400' : 'text-[#92400E]';
   const footnoteCls = `text-xs opacity-80 border-t pt-3 mt-4 leading-relaxed ${dividerCls} ${
     isDark ? 'text-[#E6E9EC]' : 'text-[#2F2F2F]'
   }`;
@@ -1116,12 +1127,12 @@ export function RoleSimulator({
         return (
           <div
             className={`mb-5 p-4 rounded-xl border-2 border-amber-400/80 ${
-              isDark ? 'bg-amber-500/15 text-white' : 'bg-amber-50 text-[#00203F]'
+              isDark ? 'bg-amber-500/15 text-white' : 'bg-[#FEF3C7] text-[#92400E]'
             } ${isGlowTarget('owners') ? glowAmberCls : ''}`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 animate-pulse" />
                 <h4 className="text-xs sm:text-sm font-extrabold font-arabic-heading">
                   {isAr
                     ? `تنبيه وارد للملاك والمدير العام — (${pendingCount}) طلب اعتماد معلّق يتطلب قراراً فورياً:`
@@ -1161,7 +1172,7 @@ export function RoleSimulator({
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         onClick={handleApproveWpsFromOwners}
-                        className="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] cursor-pointer"
+                        className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${primaryBtnCls}`}
                       >
                         {isAr ? 'اعتماد ✓' : 'Approve ✓'}
                       </button>
@@ -1203,7 +1214,7 @@ export function RoleSimulator({
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         onClick={handleApprovePOFromOwners}
-                        className="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] cursor-pointer"
+                        className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${primaryBtnCls}`}
                       >
                         {isAr ? 'اعتماد PO ✓' : 'Approve PO ✓'}
                       </button>
@@ -1245,7 +1256,7 @@ export function RoleSimulator({
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         onClick={handleApproveVendorFromOwners}
-                        className="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] cursor-pointer"
+                        className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${primaryBtnCls}`}
                       >
                         {isAr ? 'اعتماد المورد ✓' : 'Approve Vendor ✓'}
                       </button>
@@ -1287,7 +1298,7 @@ export function RoleSimulator({
                     <div className="flex items-center gap-2 shrink-0">
                       <button
                         onClick={handleApproveCreditFromOwners}
-                        className="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] cursor-pointer"
+                        className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${primaryBtnCls}`}
                       >
                         {isAr ? 'اعتماد الاستثناء ✓' : 'Approve Waiver ✓'}
                       </button>
@@ -1308,7 +1319,7 @@ export function RoleSimulator({
 
       if (isGlowTarget('owners')) {
         return (
-          <div className={`mb-5 p-3.5 rounded-xl border border-[#36ECDE] bg-[#36ECDE]/15 text-xs font-bold ${glowMintCls}`}>
+          <div className={`mb-5 p-3.5 rounded-xl border text-xs font-bold ${accentSoftBoxCls} ${glowMintCls}`}>
             {isAr
               ? '✓ تم تحديث رادار الملاك والمؤشرات اللحظية من القسم المرتبط.'
               : '✓ Owners Live Radar & KPIs synced from linked department.'}
@@ -1390,10 +1401,14 @@ export function RoleSimulator({
           <div
             className={`mb-5 p-4 rounded-xl border ${
               isThreeWayMatched
-                ? 'border-emerald-500 bg-emerald-500/15'
+                ? isDark
+                  ? 'border-emerald-500 bg-emerald-500/15'
+                  : 'border-emerald-600 bg-emerald-50 text-emerald-900'
                 : incomingFromQc
-                ? 'border-[#36ECDE] bg-[#36ECDE]/15'
-                : 'border-amber-400/60 bg-amber-500/10'
+                ? accentSoftBoxCls
+                : isDark
+                ? 'border-amber-400/60 bg-amber-500/10'
+                : 'border-amber-500/60 bg-[#FEF3C7] text-[#92400E]'
             } flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
               isGlowTarget('accounting') ? glowMintCls : ''
             }`}
@@ -1443,7 +1458,7 @@ export function RoleSimulator({
                 ? 'border-rose-500 bg-rose-600/20 text-rose-200'
                 : payrollStatus === 'approved'
                 ? 'border-emerald-500 bg-emerald-500/15 text-emerald-300'
-                : 'border-amber-400 bg-amber-500/15 text-amber-200'
+                : amberSoftBoxCls
             } ${isGlowTarget('hr') ? glowMintCls : ''}`}
           >
             <div>
@@ -1479,7 +1494,7 @@ export function RoleSimulator({
           className={`mb-5 p-3.5 rounded-xl border text-xs font-bold space-y-1 ${
             poStatus === 'rejected' || vendorStatus === 'rejected'
               ? 'border-rose-500 bg-rose-600/20 text-rose-200'
-              : 'border-[#36ECDE] bg-[#36ECDE]/15'
+              : accentSoftBoxCls
           } ${isGlowTarget('purchasing') ? glowMintCls : ''}`}
         >
           <div>
@@ -1516,7 +1531,7 @@ export function RoleSimulator({
 
     if (activeTab === 'production' && grnVerified) {
       return (
-        <div className="mb-5 p-3.5 rounded-xl border text-xs font-bold border-[#36ECDE]/50 bg-[#36ECDE]/15">
+        <div className={`mb-5 p-3.5 rounded-xl border text-xs font-bold ${accentSoftBoxCls}`}>
           {isAr
             ? `🔒 خط الأساس المقفل من المخزن (قسم 02): تم استلام ${issuedRawQty.toLocaleString()} كجم لأمر التشغيل #104 (غير قابل للتعديل)`
             : `🔒 Read-Only Baseline from Warehouse (Dept 02): ${issuedRawQty.toLocaleString()} kg issued for JO #104`}
@@ -1531,8 +1546,12 @@ export function RoleSimulator({
             !isCreditCleared && allQcPassed
               ? 'border-rose-500 bg-rose-600/20 text-rose-200'
               : isCreditCleared
-              ? 'border-emerald-500 bg-emerald-500/15 text-emerald-300'
-              : 'border-amber-400/60 bg-amber-500/10 text-amber-200'
+              ? isDark
+                ? 'border-emerald-500 bg-emerald-500/15 text-emerald-300'
+                : 'border-emerald-600 bg-emerald-50 text-emerald-900'
+              : isDark
+              ? 'border-amber-400/60 bg-amber-500/10 text-amber-200'
+              : 'border-amber-500/60 bg-[#FEF3C7] text-[#92400E]'
           } ${isGlowTarget('qc') ? glowMintCls : ''}`}
         >
           {!isCreditCleared && allQcPassed
@@ -1552,7 +1571,7 @@ export function RoleSimulator({
 
     if (activeTab === 'inventory' && isGlowTarget('inventory')) {
       return (
-        <div className={`mb-5 p-3.5 rounded-xl border border-[#36ECDE] bg-[#36ECDE]/15 text-xs font-bold ${glowMintCls}`}>
+        <div className={`mb-5 p-3.5 rounded-xl border text-xs font-bold ${accentSoftBoxCls} ${glowMintCls}`}>
           {isAr
             ? '📋 طلب وارد من قسم 07 (المالية): يرجى صرف/توثيق إذن المخزن (GRN) لإكمال المطابقة الثلاثية'
             : '📋 Request from Dept 07 (Finance): Issue Stock / Verify GRN to Complete 3-Way Match'}
@@ -1588,10 +1607,19 @@ export function RoleSimulator({
                 : 'Live System Screens — 8 Departments = 8 Stops = 8 Live Screens'}
             </span>
           </div>
-          <h2 className={`text-2xl sm:text-4xl font-extrabold leading-tight mb-4 font-arabic-heading ${headingCls}`}>
-            {isAr
-              ? 'شاشات النظام الحية المترابطة (01–08): فصل صلاحيات وحوكمة مشتركة'
-              : 'Interconnected Live System Screens (01–08): Strict Segregation & Shared Governance'}
+          <h2 className={`text-2xl sm:text-4xl font-extrabold leading-tight mb-4 font-arabic-heading text-balance ${headingCls}`}>
+            {isAr ? (
+              <>
+                شاشات النظام الحية المترابطة
+                <br />
+                <span className="whitespace-nowrap inline-block">
+                  <span dir="ltr" className="inline-block">(01–08)</span>:
+                </span>{' '}
+                فصل صلاحيات وحوكمة مشتركة
+              </>
+            ) : (
+              'Interconnected Live System Screens (01–08): Strict Segregation & Shared Governance'
+            )}
           </h2>
           <p className={`text-sm sm:text-base leading-relaxed ${isDark ? 'text-[#E6E9EC]' : 'text-[#2F2F2F]'}`}>
             {isAr
@@ -1619,10 +1647,10 @@ export function RoleSimulator({
                   isActive
                     ? isDark
                       ? 'bg-[#36ECDE] text-[#00203F] border-[#36ECDE] shadow-[0_0_15px_rgba(54,236,222,0.4)]'
-                      : 'bg-[#00203F] text-[#36ECDE] border-[#00203F] shadow-md'
+                      : 'bg-[#0F766E] text-white border-[#0F766E] shadow-md'
                     : isDark
                     ? 'bg-[#1A1D21] text-[#E6E9EC] border-white/10 hover:bg-white/10 hover:text-white'
-                    : 'bg-white text-[#2F2F2F] border-[#E6E9EC] hover:bg-[#E6E9EC]/50 hover:border-[#00203F]/30'
+                    : 'bg-white text-[#2F2F2F] border-[#E6E9EC] hover:bg-[#E6E9EC]/50 hover:border-[#0F766E]/30'
                 }`}
               >
                 {hasPendingBadge && (
@@ -1633,10 +1661,8 @@ export function RoleSimulator({
                     isActive
                       ? isDark
                         ? 'text-[#00203F]'
-                        : 'text-[#36ECDE]'
-                      : isDark
-                      ? 'text-[#36ECDE]'
-                      : 'text-[#00203F]'
+                        : 'text-white'
+                      : accentTextCls
                   }`}
                 />
                 <div className="text-start truncate">
@@ -1646,7 +1672,7 @@ export function RoleSimulator({
                       isActive
                         ? isDark
                           ? 'text-[#00203F]/80'
-                          : 'text-[#36ECDE]/80'
+                          : 'text-white/85'
                         : mutedCls
                     }`}
                   >
@@ -1743,7 +1769,7 @@ export function RoleSimulator({
                   hasNextTab
                     ? isDark
                       ? 'bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] border-[#36ECDE] cursor-pointer'
-                      : 'bg-[#00203F] hover:bg-[#002d58] text-[#36ECDE] border-[#00203F] cursor-pointer'
+                      : 'bg-[#0F766E] hover:bg-[#115E59] text-white border-[#0F766E] cursor-pointer'
                     : isDark
                     ? 'bg-white/5 text-white/30 border-white/10 cursor-not-allowed'
                     : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
@@ -1838,7 +1864,7 @@ export function RoleSimulator({
                           <div
                             key={rec.id}
                             className={`p-2.5 rounded-lg flex items-center justify-between text-xs border ${
-                              isHighlighted ? 'bg-[#36ECDE]/25 border-[#36ECDE]' : subCardCls
+                              isHighlighted ? accentSoftBoxCls : subCardCls
                             }`}
                           >
                             <div>
@@ -1889,11 +1915,15 @@ export function RoleSimulator({
                           <div className={`font-bold ${headingCls}`}>
                             {isAr ? 'بطاقات الصحة (بلدية مسقط) — عاملان' : 'Municipality Health Cards (2 Staff)'}
                           </div>
-                          <div className="text-[10px] text-amber-400 font-semibold">
+                          <div className={`text-[10px] font-semibold ${amberTextCls}`}>
                             {isAr ? 'متبقي 18 يوماً على الانتهاء' : 'Expires in 18 days'}
                           </div>
                         </div>
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-400 font-bold">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            isDark ? 'bg-amber-500/20 text-amber-400' : 'bg-[#FEF3C7] text-[#92400E]'
+                          }`}
+                        >
                           {isAr ? 'تنبيه مبكر' : 'Alert'}
                         </span>
                       </div>
@@ -1909,7 +1939,7 @@ export function RoleSimulator({
                     >
                       <div className="flex items-center justify-between text-xs mb-2">
                         <span className="font-bold flex items-center gap-1.5">
-                          <Lock className="w-3.5 h-3.5 text-[#36ECDE]" />
+                          <Lock className={`w-3.5 h-3.5 ${accentTextCls}`} />
                           <span>{isAr ? 'مؤشر حافز الإنتاج (للقراءة فقط):' : 'Production Yield Bonus (Read-Only):'}</span>
                         </span>
                         <span
@@ -1948,7 +1978,7 @@ export function RoleSimulator({
                         setPayrollStatus('pending');
                         setPayrollDecisionNote('');
                       }}
-                      className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-extrabold text-xs sm:text-sm bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] transition-colors duration-100 cursor-pointer shadow-sm"
+                      className={`w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-extrabold text-xs sm:text-sm transition-colors duration-100 cursor-pointer shadow-sm ${primaryBtnCls}`}
                     >
                       <Lock className="w-4 h-4" />
                       <span>{isAr ? 'رفع كشف الرواتب للاعتماد' : 'Submit WPS Payroll for Approval'}</span>
@@ -1956,8 +1986,8 @@ export function RoleSimulator({
                   )}
 
                   {payrollStatus === 'pending' && (
-                    <div className="p-3.5 rounded-lg bg-amber-500/20 border border-amber-400 text-xs space-y-2">
-                      <div className="font-bold text-amber-300">
+                    <div className={`p-3.5 rounded-lg border text-xs space-y-2 ${amberSoftBoxCls}`}>
+                      <div className={`font-bold ${isDark ? 'text-amber-300' : 'text-[#92400E]'}`}>
                         {isAr
                           ? '⏳ معلّق بانتظار اعتماد الملاك (ملف البنك مقفول)'
                           : '⏳ Pending Owners Approval — Bank File Locked'}
@@ -2156,7 +2186,7 @@ export function RoleSimulator({
                     className={`w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm transition-colors duration-100 ${
                       isFefoLocked
                         ? 'bg-slate-600/40 text-slate-400 cursor-not-allowed'
-                        : 'bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] cursor-pointer'
+                        : `${primaryBtnCls} cursor-pointer`
                     }`}
                   >
                     {isFefoLocked ? (
@@ -2175,7 +2205,7 @@ export function RoleSimulator({
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <Thermometer className="w-5 h-5 text-[#36ECDE]" />
+                        <Thermometer className={`w-5 h-5 ${accentTextCls}`} />
                         <h4 className={`text-sm sm:text-base font-bold font-arabic-heading ${headingCls}`}>
                           {isAr ? 'حرارة غرفة تبريد الموتزاريلا (صافي جولد)' : 'Mozzarella Cold-Room Monitor'}
                         </h4>
@@ -2406,8 +2436,8 @@ export function RoleSimulator({
                   )}
 
                   {!isUnregisteredVendorBlocked && prExceedsDoaLimit && poStatus === 'draft' && (
-                    <div className="mb-4 p-3 rounded-lg bg-amber-500/15 border border-amber-500/40 text-xs flex items-start gap-2">
-                      <Lock className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <div className={`mb-4 p-3 rounded-lg border text-xs flex items-start gap-2 ${amberSoftBoxCls}`}>
+                      <Lock className={`w-4 h-4 shrink-0 mt-0.5 ${amberTextCls}`} />
                       <span>
                         {isAr
                           ? 'تفعيل قفل DoA: المبلغ يتجاوز 1,000 ر.ع. — يتجه الطلب لاعتماد الملاك في شاشة 08.'
@@ -2425,7 +2455,7 @@ export function RoleSimulator({
                           ? 'bg-slate-600/40 text-slate-400 cursor-not-allowed'
                           : prExceedsDoaLimit
                           ? 'bg-amber-500 hover:bg-amber-400 text-[#00203F] cursor-pointer'
-                          : 'bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] cursor-pointer'
+                          : `${primaryBtnCls} cursor-pointer`
                       }`}
                     >
                       <span>
@@ -2445,8 +2475,8 @@ export function RoleSimulator({
                   )}
 
                   {poStatus === 'pending' && (
-                    <div className="p-3.5 rounded-lg bg-amber-500/20 border border-amber-400 text-xs space-y-2.5">
-                      <div className="font-bold text-amber-300">
+                    <div className={`p-3.5 rounded-lg border text-xs space-y-2.5 ${amberSoftBoxCls}`}>
+                      <div className={`font-bold ${isDark ? 'text-amber-300' : 'text-[#92400E]'}`}>
                         {isAr
                           ? '⏳ معلّق — بوابة DoA بانتظار الملاك (أُضيف لصندوق الاعتمادات في شاشة 08)'
                           : '⏳ Pending — At DoA Gate awaiting Owners (Added to Screen 08 Queue)'}
@@ -2537,7 +2567,7 @@ export function RoleSimulator({
                             key={q.id}
                             onClick={() => handleSelectQuote(q.id, q.unitPrice)}
                             className={`p-3 rounded-xl border cursor-pointer flex items-center justify-between gap-3 ${
-                              isSel ? 'bg-[#36ECDE]/15 border-[#36ECDE]' : subCardCls
+                              isSel ? accentSoftBoxCls : subCardCls
                             }`}
                           >
                             <div>
@@ -2689,7 +2719,7 @@ export function RoleSimulator({
                         }`}
                       >
                         <span>{issuedRawQty.toLocaleString()} kg</span>
-                        <span className="font-sans text-[10px] font-bold text-amber-400">
+                        <span className={`font-sans text-[10px] font-bold ${amberTextCls}`}>
                           {isAr ? '🔒 مسجل من المخزن — غير قابل للتعديل' : '🔒 Warehouse Locked — Read-Only'}
                         </span>
                       </div>
@@ -2769,7 +2799,7 @@ export function RoleSimulator({
                     className={`w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg font-bold text-xs sm:text-sm transition-colors duration-100 ${
                       isScrapSubmitBlocked
                         ? 'bg-slate-600/40 text-slate-400 cursor-not-allowed border border-slate-600/40'
-                        : 'bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] cursor-pointer shadow-sm'
+                        : `${primaryBtnCls} cursor-pointer shadow-sm`
                     }`}
                   >
                     {isScrapSubmitBlocked ? (
@@ -2892,7 +2922,7 @@ export function RoleSimulator({
                       </div>
                       <div className="flex justify-between font-sans">
                         <span className={mutedCls}>{isAr ? 'الرصيد القائم:' : 'Current Balance:'}</span>
-                        <span className="text-amber-400 font-bold">{currentClient.balance.toLocaleString()} OMR</span>
+                        <span className={`font-bold ${amberTextCls}`}>{currentClient.balance.toLocaleString()} OMR</span>
                       </div>
                       <div className={`flex justify-between border-t pt-1.5 font-sans ${dividerCls}`}>
                         <span className={mutedCls}>{isAr ? 'الإجمالي بعد الطلبية:' : 'Projected Exposure:'}</span>
@@ -2928,8 +2958,8 @@ export function RoleSimulator({
                   )}
 
                   {creditStatus === 'pending' && (
-                    <div className="p-3.5 rounded-lg bg-amber-500/20 border border-amber-400 text-xs space-y-2.5">
-                      <div className="font-bold text-amber-300">
+                    <div className={`p-3.5 rounded-lg border text-xs space-y-2.5 ${amberSoftBoxCls}`}>
+                      <div className={`font-bold ${isDark ? 'text-amber-300' : 'text-[#92400E]'}`}>
                         {isAr
                           ? '⏳ طلب الاستثناء الائتماني معلّق في قائمة اعتمادات الملاك (قسم 08)'
                           : '⏳ Credit Exception Pending in Owners Approval Queue (Dept 08)'}
@@ -3006,7 +3036,11 @@ export function RoleSimulator({
                           <div className={`font-bold ${headingCls}`}>{isAr ? 'عينة جبنة صافي جولد مبشور (2 كجم)' : 'Safi GOLD Mozzarella Sample (2 kg)'}</div>
                           <div className={`text-[10px] ${mutedCls}`}>{isAr ? 'قسم المشتريات — فندق شيراتون' : 'Sheraton Procurement'}</div>
                         </div>
-                        <span className="px-2 py-0.5 rounded text-[10px] bg-amber-500/20 text-amber-400 font-bold">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            isDark ? 'bg-amber-500/20 text-amber-400' : 'bg-[#FEF3C7] text-[#92400E]'
+                          }`}
+                        >
                           {isAr ? 'قيد التقييم' : 'Pending Review'}
                         </span>
                       </div>
@@ -3081,7 +3115,7 @@ export function RoleSimulator({
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <h4 className={`text-sm sm:text-base font-bold flex items-center gap-2 font-arabic-heading ${headingCls}`}>
-                        <FileText className="w-4 h-4 text-[#36ECDE]" />
+                        <FileText className={`w-4 h-4 ${accentTextCls}`} />
                         <span>{isAr ? 'فحص الجودة قبل خروج الشحنة' : 'Pre-Dispatch QC Checklist'}</span>
                       </h4>
                       <span className={`text-xs font-mono-numbers ${mutedCls}`}>DISP-2026-044</span>
@@ -3098,13 +3132,17 @@ export function RoleSimulator({
                           key={item.key}
                           onClick={() => toggleQcCheck(item.key)}
                           className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer ${
-                            qcChecks[item.key] ? 'bg-[#36ECDE]/15 border-[#36ECDE]/50' : subCardCls
+                            qcChecks[item.key] ? accentSoftBoxCls : subCardCls
                           }`}
                         >
                           <span className={`text-xs sm:text-sm font-semibold ${headingCls}`}>{item.label}</span>
                           <div
                             className={`w-5 h-5 rounded flex items-center justify-center ${
-                              qcChecks[item.key] ? 'bg-[#36ECDE] text-[#00203F]' : 'bg-slate-600/30 text-slate-400'
+                              qcChecks[item.key]
+                                ? isDark
+                                  ? 'bg-[#36ECDE] text-[#00203F]'
+                                  : 'bg-[#0F766E] text-white'
+                                : 'bg-slate-600/30 text-slate-400'
                             }`}
                           >
                             {qcChecks[item.key] && <Check className="w-3.5 h-3.5 stroke-[3]" />}
@@ -3138,7 +3176,7 @@ export function RoleSimulator({
                       dispatchIssued && allQcPassed && isCreditCleared
                         ? 'bg-emerald-600 text-white cursor-pointer'
                         : allQcPassed && isCreditCleared
-                        ? 'bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] cursor-pointer shadow-sm'
+                        ? `${primaryBtnCls} cursor-pointer shadow-sm`
                         : 'bg-slate-600/40 text-slate-400 cursor-not-allowed'
                     }`}
                   >
@@ -3168,7 +3206,7 @@ export function RoleSimulator({
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <h4 className={`text-sm sm:text-base font-bold flex items-center gap-2 font-arabic-heading ${headingCls}`}>
-                        <Camera className="w-4 h-4 text-[#36ECDE]" />
+                        <Camera className={`w-4 h-4 ${accentTextCls}`} />
                         <span>{isAr ? 'إثبات التسليم الرقمي (Digital POD)' : 'Driver Mobile POD Upload'}</span>
                       </h4>
                       <span className="text-xs font-bold text-[#36ECDE] bg-[#00203F] px-2 py-0.5 rounded border border-[#36ECDE]/30">
@@ -3182,7 +3220,7 @@ export function RoleSimulator({
                           podUploaded ? 'border-emerald-500 bg-emerald-500/10' : dividerCls
                         }`}
                       >
-                        <Upload className={`w-7 h-7 mb-2 ${podUploaded ? 'text-emerald-400' : 'text-[#36ECDE]'}`} />
+                        <Upload className={`w-7 h-7 mb-2 ${podUploaded ? 'text-emerald-400' : accentTextCls}`} />
                         <span className={`text-xs font-bold block font-arabic-heading ${headingCls}`}>
                           {podUploaded
                             ? isAr
@@ -3198,7 +3236,7 @@ export function RoleSimulator({
                       </div>
 
                       <div className={`mt-3 flex items-center justify-between text-[10px] font-mono-numbers px-2.5 py-1.5 rounded ${cardCls}`}>
-                        <div className="flex items-center gap-1 text-[#36ECDE]">
+                        <div className={`flex items-center gap-1 font-bold ${accentTextCls}`}>
                           <MapPin className="w-3 h-3" />
                           <span>23.518° N, 58.423° E</span>
                         </div>
@@ -3299,7 +3337,9 @@ export function RoleSimulator({
                         <th className="py-2.5 px-2 text-center">{isAr ? 'التغليف' : 'Pack'}</th>
                         <th className="py-2.5 px-2 text-center">{isAr ? 'الهالك %' : 'Scrap %'}</th>
                         <th className="py-2.5 px-2 text-center">{isAr ? 'المصاريف' : 'Overhead'}</th>
-                        <th className="py-2.5 px-2 text-center bg-[#36ECDE]/20 font-extrabold">{isAr ? 'تكلفة الوحدة' : 'Unit Cost'}</th>
+                        <th className={`py-2.5 px-2 text-center font-extrabold ${isDark ? 'bg-[#36ECDE]/20' : 'bg-[#CCFBF1] text-[#0F766E]'}`}>
+                          {isAr ? 'تكلفة الوحدة' : 'Unit Cost'}
+                        </th>
                         <th className="py-2.5 px-2 text-center">{isAr ? 'سعر الجملة' : 'Wholesale'}</th>
                         <th className="py-2.5 px-3 text-center font-bold">{isAr ? 'هامش الربح' : 'Margin %'}</th>
                       </tr>
@@ -3315,7 +3355,7 @@ export function RoleSimulator({
                           <td className="py-3 px-2 text-center">{item.packaging.toFixed(3)}</td>
                           <td className="py-3 px-2 text-center text-rose-400 font-semibold">{item.scrapPct}%</td>
                           <td className="py-3 px-2 text-center">{item.overhead.toFixed(3)}</td>
-                          <td className="py-3 px-2 text-center font-extrabold bg-[#36ECDE]/15">
+                          <td className={`py-3 px-2 text-center font-extrabold ${isDark ? 'bg-[#36ECDE]/15' : 'bg-[#CCFBF1]/70 text-[#0F766E]'}`}>
                             {item.unitCost.toFixed(3)} {isAr ? 'ر.ع.' : 'OMR'}
                           </td>
                           <td className="py-3 px-2 text-center">{item.wholesalePrice.toFixed(3)}</td>
@@ -3333,7 +3373,7 @@ export function RoleSimulator({
               <div className={`p-5 rounded-xl ${cardCls}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div className="flex items-center gap-2">
-                    <Receipt className="w-4 h-4 text-[#36ECDE]" />
+                    <Receipt className={`w-4 h-4 ${accentTextCls}`} />
                     <h4 className={`text-sm sm:text-base font-bold font-arabic-heading ${headingCls}`}>
                       {isAr ? 'الفواتير الآجلة والتحصيل (الذمم المدينة AR)' : 'Credit Invoices & Collections (AR)'}
                     </h4>
@@ -3360,7 +3400,7 @@ export function RoleSimulator({
                     <tbody className={`divide-y ${isDark ? 'divide-white/10' : 'divide-[#E6E9EC]'}`}>
                       {arInvoices.map((inv) => (
                         <tr key={inv.id}>
-                          <td className="py-2.5 px-3 font-mono-numbers font-bold text-[#36ECDE]">{inv.id}</td>
+                          <td className={`py-2.5 px-3 font-mono-numbers font-bold ${accentTextCls}`}>{inv.id}</td>
                           <td className={`py-2.5 px-3 font-bold ${headingCls}`}>{isAr ? inv.clientAr : inv.clientEn}</td>
                           <td className="py-2.5 px-2 text-center font-mono-numbers text-[11px]">{inv.sourceTag}</td>
                           <td className="py-2.5 px-2 text-center font-mono-numbers">
@@ -3389,12 +3429,12 @@ export function RoleSimulator({
                                 </button>
                               </div>
                             ) : (
-                              <button
-                                onClick={() => handleToggleArInvoiceCollection(inv.id)}
-                                className="px-3 py-1 rounded bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] text-[11px] font-extrabold cursor-pointer"
-                              >
-                                {isAr ? 'تسجيل تحصيل' : 'Record Collection'}
-                              </button>
+                                <button
+                                  onClick={() => handleToggleArInvoiceCollection(inv.id)}
+                                  className={`px-3 py-1 rounded text-[11px] font-extrabold cursor-pointer ${primaryBtnCls}`}
+                                >
+                                  {isAr ? 'تسجيل تحصيل' : 'Record Collection'}
+                                </button>
                             )}
                           </td>
                         </tr>
@@ -3410,16 +3450,32 @@ export function RoleSimulator({
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <h4 className={`text-sm sm:text-base font-bold flex items-center gap-2 font-arabic-heading ${headingCls}`}>
-                        <ShieldAlert className="w-4 h-4 text-[#36ECDE]" />
-                        <span>{isAr ? 'المطابقة الثلاثية الحية (Live 3-Way Match)' : 'Live Shared-State 3-Way Match'}</span>
+                        <ShieldAlert className={`w-4 h-4 ${accentTextCls}`} />
+                        <span>
+                          {isAr ? (
+                            <>
+                              المطابقة الثلاثية الحية (<span dir="ltr" className="inline-block">Live 3-Way Match</span>)
+                            </>
+                          ) : (
+                            'Live Shared-State 3-Way Match'
+                          )}
+                        </span>
                       </h4>
                       <span className={`text-xs font-mono-numbers ${mutedCls}`}>#PR-2026-108</span>
                     </div>
 
                     <div className="space-y-2.5 mb-4">
-                      <div className={`p-3 rounded-lg border flex flex-wrap items-center justify-between gap-2 ${isPoVerified ? 'bg-[#36ECDE]/15 border-[#36ECDE]/50' : subCardCls}`}>
+                      <div className={`p-3 rounded-lg border flex flex-wrap items-center justify-between gap-2 ${isPoVerified ? accentSoftBoxCls : subCardCls}`}>
                         <div className="flex items-center gap-2.5">
-                          <div className={`w-5 h-5 rounded flex items-center justify-center ${isPoVerified ? 'bg-[#36ECDE] text-[#00203F]' : 'bg-slate-600/30 text-slate-400'}`}>
+                          <div
+                            className={`w-5 h-5 rounded flex items-center justify-center ${
+                              isPoVerified
+                                ? isDark
+                                  ? 'bg-[#36ECDE] text-[#00203F]'
+                                  : 'bg-[#0F766E] text-white'
+                                : 'bg-slate-600/30 text-slate-400'
+                            }`}
+                          >
                             {isPoVerified && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                           </div>
                           <div>
@@ -3452,9 +3508,17 @@ export function RoleSimulator({
                         )}
                       </div>
 
-                      <div className={`p-3 rounded-lg border flex flex-wrap items-center justify-between gap-2 ${grnVerified ? 'bg-[#36ECDE]/15 border-[#36ECDE]/50' : subCardCls}`}>
+                      <div className={`p-3 rounded-lg border flex flex-wrap items-center justify-between gap-2 ${grnVerified ? accentSoftBoxCls : subCardCls}`}>
                         <div className="flex items-center gap-2.5">
-                          <div className={`w-5 h-5 rounded flex items-center justify-center ${grnVerified ? 'bg-[#36ECDE] text-[#00203F]' : 'bg-slate-600/30 text-slate-400'}`}>
+                          <div
+                            className={`w-5 h-5 rounded flex items-center justify-center ${
+                              grnVerified
+                                ? isDark
+                                  ? 'bg-[#36ECDE] text-[#00203F]'
+                                  : 'bg-[#0F766E] text-white'
+                                : 'bg-slate-600/30 text-slate-400'
+                            }`}
+                          >
                             {grnVerified && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                           </div>
                           <div>
@@ -3486,11 +3550,19 @@ export function RoleSimulator({
                       <div
                         onClick={() => setInvoiceVerified(!invoiceVerified)}
                         className={`p-3 rounded-lg border flex items-center justify-between cursor-pointer ${
-                          invoiceVerified ? 'bg-[#36ECDE]/15 border-[#36ECDE]/50' : subCardCls
+                          invoiceVerified ? accentSoftBoxCls : subCardCls
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
-                          <div className={`w-5 h-5 rounded flex items-center justify-center ${invoiceVerified ? 'bg-[#36ECDE] text-[#00203F]' : 'bg-slate-600/30 text-slate-400'}`}>
+                          <div
+                            className={`w-5 h-5 rounded flex items-center justify-center ${
+                              invoiceVerified
+                                ? isDark
+                                  ? 'bg-[#36ECDE] text-[#00203F]'
+                                  : 'bg-[#0F766E] text-white'
+                                : 'bg-slate-600/30 text-slate-400'
+                            }`}
+                          >
                             {invoiceVerified && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                           </div>
                           <span className={`text-xs font-semibold ${headingCls}`}>
@@ -3511,7 +3583,7 @@ export function RoleSimulator({
                       paymentApproved
                         ? 'bg-emerald-600 text-white'
                         : isThreeWayMatched
-                        ? 'bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] cursor-pointer shadow-sm'
+                        ? `${primaryBtnCls} cursor-pointer shadow-sm`
                         : 'bg-slate-600/40 text-slate-400 cursor-not-allowed'
                     }`}
                   >
@@ -3563,7 +3635,7 @@ export function RoleSimulator({
                     </div>
                     <button
                       onClick={handleAddCashEntry}
-                      className="w-full mb-4 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-[#36ECDE] hover:bg-[#25d8cb] text-[#00203F] transition-colors duration-100 cursor-pointer"
+                      className={`w-full mb-4 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-colors duration-100 cursor-pointer ${primaryBtnCls}`}
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>{isAr ? 'تسجيل الحركة في الدفتر (Zero Excel)' : 'Log Cash Entry (Zero Excel)'}</span>
@@ -3726,7 +3798,7 @@ export function RoleSimulator({
                       </span>
                       <button
                         onClick={() => setScrapModalOpen(false)}
-                        className="px-4 py-2 rounded-lg text-xs font-extrabold bg-[#36ECDE] text-[#00203F] cursor-pointer"
+                        className={`px-4 py-2 rounded-lg text-xs font-extrabold cursor-pointer ${primaryBtnCls}`}
                       >
                         {isAr ? 'إغلاق' : 'Close'}
                       </button>
@@ -3748,7 +3820,7 @@ export function RoleSimulator({
                   </div>
 
                   {/* A: Purchasing DoA (#PR-2026-108) */}
-                  <div className={`p-4 rounded-xl border ${poStatus === 'pending' ? 'bg-amber-500/15 border-amber-400' : subCardCls}`}>
+                  <div className={`p-4 rounded-xl border ${poStatus === 'pending' ? amberSoftBoxCls : subCardCls}`}>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                       <span className={`text-xs sm:text-sm font-bold ${headingCls}`}>
                         {isAr ? '03 · طلب شراء (#PR-2026-108)' : '03 · Purchase Request (#PR-2026-108)'}
@@ -3770,7 +3842,7 @@ export function RoleSimulator({
                           className={`flex-1 px-3 py-1.5 rounded-lg text-xs ${inputCls}`}
                         />
                         <div className="flex items-center gap-2 shrink-0">
-                          <button onClick={handleApprovePOFromOwners} className="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#36ECDE] text-[#00203F] cursor-pointer">
+                          <button onClick={handleApprovePOFromOwners} className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${primaryBtnCls}`}>
                             {isAr ? 'اعتماد ✓' : 'Approve ✓'}
                           </button>
                           <button onClick={handleRejectPOFromOwners} className="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white cursor-pointer">
@@ -3802,7 +3874,7 @@ export function RoleSimulator({
 
                   {/* B: Vendor Registration Request (03) */}
                   {vendorStatus === 'pending' && (
-                    <div className="p-4 rounded-xl border bg-amber-500/15 border-amber-400">
+                    <div className={`p-4 rounded-xl border ${amberSoftBoxCls}`}>
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <span className={`text-xs sm:text-sm font-bold ${headingCls}`}>
                           {isAr ? `03 · اعتماد مورد غير مسجل: ${unregisteredVendorName}` : `03 · Vendor Registration: ${unregisteredVendorName}`}
@@ -3817,7 +3889,7 @@ export function RoleSimulator({
                           className={`flex-1 px-3 py-1.5 rounded-lg text-xs ${inputCls}`}
                         />
                         <div className="flex items-center gap-2 shrink-0">
-                          <button onClick={handleApproveVendorFromOwners} className="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#36ECDE] text-[#00203F] cursor-pointer">
+                          <button onClick={handleApproveVendorFromOwners} className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${primaryBtnCls}`}>
                             {isAr ? 'اعتماد ✓' : 'Approve ✓'}
                           </button>
                           <button onClick={handleRejectVendorFromOwners} className="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white cursor-pointer">
@@ -3829,7 +3901,7 @@ export function RoleSimulator({
                   )}
 
                   {/* C: Credit Exception (05) */}
-                  <div className={`p-4 rounded-xl border ${creditStatus === 'pending' ? 'bg-amber-500/15 border-amber-400' : subCardCls}`}>
+                  <div className={`p-4 rounded-xl border ${creditStatus === 'pending' ? amberSoftBoxCls : subCardCls}`}>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                       <span className={`text-xs sm:text-sm font-bold ${headingCls}`}>
                         {isAr ? '05 · طلب استثناء الحد الائتماني' : '05 · Credit Limit Exception'}
@@ -3849,7 +3921,7 @@ export function RoleSimulator({
                           className={`flex-1 px-3 py-1.5 rounded-lg text-xs ${inputCls}`}
                         />
                         <div className="flex items-center gap-2 shrink-0">
-                          <button onClick={handleApproveCreditFromOwners} className="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#36ECDE] text-[#00203F] cursor-pointer">
+                          <button onClick={handleApproveCreditFromOwners} className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${primaryBtnCls}`}>
                             {isAr ? 'اعتماد ✓' : 'Approve ✓'}
                           </button>
                           <button onClick={handleRejectCreditFromOwners} className="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white cursor-pointer">
@@ -3880,7 +3952,7 @@ export function RoleSimulator({
                   </div>
 
                   {/* D: WPS Payroll Approval (01) */}
-                  <div className={`p-4 rounded-xl border ${payrollStatus === 'pending' ? 'bg-amber-500/15 border-amber-400' : subCardCls}`}>
+                  <div className={`p-4 rounded-xl border ${payrollStatus === 'pending' ? amberSoftBoxCls : subCardCls}`}>
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                       <span className={`text-xs sm:text-sm font-bold ${headingCls}`}>
                         {isAr ? '01 · كشف الرواتب وحوافز الهالك (#WPS-2026-W48)' : '01 · WPS Payroll & Bonus (#WPS-2026-W48)'}
@@ -3899,7 +3971,7 @@ export function RoleSimulator({
                           className={`flex-1 px-3 py-1.5 rounded-lg text-xs ${inputCls}`}
                         />
                         <div className="flex items-center gap-2 shrink-0">
-                          <button onClick={handleApproveWpsFromOwners} className="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#36ECDE] text-[#00203F] cursor-pointer">
+                          <button onClick={handleApproveWpsFromOwners} className={`px-3.5 py-1.5 rounded-lg text-xs font-extrabold cursor-pointer ${primaryBtnCls}`}>
                             {isAr ? 'اعتماد ✓' : 'Approve ✓'}
                           </button>
                           <button onClick={handleRejectWpsFromOwners} className="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white cursor-pointer">

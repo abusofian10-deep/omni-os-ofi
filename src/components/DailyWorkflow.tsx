@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import {
   Users,
   Warehouse,
@@ -37,13 +38,13 @@ interface DailyWorkflowProps {
 interface StopCard {
   stopNum: string;
   time: string;
-  title: string;
+  title: ReactNode;
   deptKey: DepartmentKey;
   deptLabel: string;
   icon: typeof Users;
   staffInput: string;
   autoAction: string;
-  governance: string;
+  governance: ReactNode;
 }
 
 export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: DailyWorkflowProps) {
@@ -173,7 +174,14 @@ export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: 
   const wave3Stop: StopCard = {
     stopNum: '07',
     time: isAr ? '3:30 ع – 5:00 م' : '3:30 PM – 5:00 PM',
-    title: isAr ? 'المالية والحسابات — الإغلاق اليومي (صفر إكسيل)' : 'Finance & Accounting — Daily Close (Zero Excel)',
+    title: isAr ? (
+      <>
+        <span>المالية والحسابات — الإغلاق اليومي</span>{' '}
+        <span className="block sm:inline text-center font-extrabold mt-1 sm:mt-0">(صفر إكسيل)</span>
+      </>
+    ) : (
+      'Finance & Accounting — Daily Close (Zero Excel)'
+    ),
     deptKey: 'accounting',
     deptLabel: isAr ? 'شاشة المالية والتكاليف' : 'Finance Screen',
     icon: Calculator,
@@ -183,9 +191,13 @@ export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: 
     autoAction: isAr
       ? 'تحديث آلي لتكلفة 5 خطوط إنتاج (خامات + تغليف + هالك + مصاريف) وإصدار ملخص الأرباح والخسائر اليومي مباشرة للوحة الملاك الساعة 5:00 م.'
       : 'Calculates real unit cost & margin across 5 production lines and feeds daily Operational P&L directly to Owners at 5:00 PM.',
-    governance: isAr
-      ? 'قفل المطابقة الثلاثية (3-Way Match): حظر تام لصرف أي مبلغ لمورد دون تطابق PO + GRN + الفاتورة.'
-      : '3-Way Match Lock: Zero supplier payment disbursement without exact PO + GRN + Invoice match.',
+    governance: isAr ? (
+      <>
+        قفل المطابقة الثلاثية (<span dir="ltr" className="inline-block">3-Way Match</span>): حظر تام لصرف أي مبلغ لمورد دون تطابق PO + GRN + الفاتورة.
+      </>
+    ) : (
+      '3-Way Match Lock: Zero supplier payment disbursement without exact PO + GRN + Invoice match.'
+    ),
   };
 
   const renderStopCard = (step: StopCard, isFullWidth = false) => {
@@ -231,8 +243,8 @@ export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: 
 
           <h3
             className={`text-lg font-bold mb-4 font-arabic-heading leading-snug ${
-              isDark ? 'text-white' : 'text-[#00203F]'
-            }`}
+              isFullWidth ? 'text-center sm:text-start' : ''
+            } ${isDark ? 'text-white' : 'text-[#00203F]'}`}
           >
             {step.title}
           </h3>
@@ -245,7 +257,7 @@ export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: 
               }`}
             >
               <div className="flex items-center gap-1.5 mb-1">
-                <Users className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-[#36ECDE]' : 'text-slate-700'}`} />
+                <Users className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}`} />
                 <span className={`text-xs font-bold ${isDark ? 'text-white' : 'text-[#00203F]'}`}>
                   {isAr ? '١. إدخال الموظف:' : '1. Staff Input:'}
                 </span>
@@ -255,10 +267,14 @@ export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: 
               </p>
             </div>
 
-            <div className="p-3 rounded-lg bg-[#36ECDE]/10 border border-[#36ECDE]/30">
+            <div
+              className={`p-3 rounded-lg border ${
+                isDark ? 'bg-[#36ECDE]/10 border-[#36ECDE]/30' : 'bg-[#CCFBF1]/70 border-[#0F766E]/25'
+              }`}
+            >
               <div className="flex items-center gap-1.5 mb-1">
-                <Cpu className="w-3.5 h-3.5 text-[#36ECDE] shrink-0" />
-                <span className={`text-xs font-bold ${isDark ? 'text-[#36ECDE]' : 'text-[#00203F]'}`}>
+                <Cpu className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}`} />
+                <span className={`text-xs font-bold ${isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}`}>
                   {isAr ? '٢. حسبة OmniOS الآلية:' : '2. OmniOS Auto-Action:'}
                 </span>
               </div>
@@ -269,16 +285,16 @@ export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: 
 
             <div
               className={`p-3 rounded-lg border ${
-                isDark ? 'bg-amber-500/10 border-amber-500/30' : 'bg-[#00203F]/5 border-[#00203F]/15'
+                isDark ? 'bg-amber-500/10 border-amber-500/30' : 'bg-[#FEF3C7] border-amber-400/50'
               }`}
             >
               <div className="flex items-center gap-1.5 mb-1">
-                <Lock className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-amber-400' : 'text-[#00203F]'}`} />
-                <span className={`text-xs font-bold ${isDark ? 'text-amber-300' : 'text-[#00203F]'}`}>
+                <Lock className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-amber-400' : 'text-[#92400E]'}`} />
+                <span className={`text-xs font-bold ${isDark ? 'text-amber-300' : 'text-[#92400E]'}`}>
                   {isAr ? '٣. قفل الحوكمة:' : '3. Governance Control:'}
                 </span>
               </div>
-              <p className={`text-xs leading-relaxed ${isDark ? 'text-amber-200/90' : 'text-[#2F2F2F]'}`}>
+              <p className={`text-xs leading-relaxed ${isDark ? 'text-amber-200/90' : 'text-[#92400E]'}`}>
                 {step.governance}
               </p>
             </div>
@@ -300,11 +316,11 @@ export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: 
             className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors duration-100 cursor-pointer shadow-sm active:scale-95 ${
               isDark
                 ? 'bg-[#36ECDE] text-[#00203F] hover:bg-[#25d8cb]'
-                : 'bg-[#00203F] text-[#36ECDE] hover:bg-[#002d58]'
+                : 'bg-[#0F766E] text-white hover:bg-[#115E59]'
             }`}
           >
             <span>{isAr ? 'معاينة الشاشة' : 'View Screen'}</span>
-            <ExternalLink className={`w-3 h-3 ${isDark ? 'text-[#00203F]' : 'text-[#36ECDE]'}`} />
+            <ExternalLink className={`w-3 h-3 ${isDark ? 'text-[#00203F]' : 'text-white'}`} />
           </button>
         </div>
       </div>
@@ -332,13 +348,18 @@ export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: 
           </div>
           
           <h2
-            className={`text-2xl sm:text-4xl font-extrabold leading-tight mb-4 font-arabic-heading ${
+            className={`text-2xl sm:text-4xl font-extrabold leading-tight mb-4 font-arabic-heading text-balance ${
               isDark ? 'text-white' : 'text-[#00203F]'
             }`}
           >
-            {isAr
-              ? 'نموذج العمل المتوازي داخل المصنع: 8 محطات محكومة من 8:00 ص حتى 5:00 م'
-              : 'Parallel Factory Workday: 8 Governed Stops from 8:00 AM to 5:00 PM'}
+            {isAr ? (
+              <>
+                نموذج العمل المتوازي داخل المصنع: 8 محطات محكومة{' '}
+                <span className="whitespace-nowrap inline-block">من 8:00 ص حتى 5:00 م</span>
+              </>
+            ) : (
+              'Parallel Factory Workday: 8 Governed Stops from 8:00 AM to 5:00 PM'
+            )}
           </h2>
           
           <p className={`text-sm sm:text-base leading-relaxed ${isDark ? 'text-[#E6E9EC]' : 'text-[#2F2F2F]'}`}>
@@ -361,7 +382,7 @@ export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: 
                 {isAr ? '8:00 ص – 10:00 ص' : '8:00 AM – 10:00 AM'}
               </span>
             </div>
-            <span className={`text-xs font-semibold ${isDark ? 'text-[#36ECDE]' : 'text-[#0B6B65]'}`}>
+            <span className={`text-xs font-semibold ${isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}`}>
               {isAr ? 'تعمل المحطات الثلاث معاً في نفس الوقت' : '3 Departments Operating Simultaneously'}
             </span>
           </div>
@@ -383,7 +404,7 @@ export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: 
                 {isAr ? '10:00 ص – 3:30 ع' : '10:00 AM – 3:30 PM'}
               </span>
             </div>
-            <span className={`text-xs font-semibold ${isDark ? 'text-[#36ECDE]' : 'text-[#0B6B65]'}`}>
+            <span className={`text-xs font-semibold ${isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}`}>
               {isAr ? 'تشغيل الإنتاج والبيع والجودة بالتزامن' : 'Production, Sales & QC Synced in Parallel'}
             </span>
           </div>
@@ -405,7 +426,7 @@ export function DailyWorkflow({ lang, theme = 'dark', onNavigateToDepartment }: 
                 {isAr ? '3:30 ع – 5:00 م' : '3:30 PM – 5:00 PM'}
               </span>
             </div>
-            <span className={`text-xs font-semibold ${isDark ? 'text-[#36ECDE]' : 'text-[#0B6B65]'}`}>
+            <span className={`text-xs font-semibold ${isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}`}>
               {isAr ? 'تغذي ملخص الملاك التنفيذي تلقائياً الساعة 5:00 م' : 'Feeds Straight Into Owners 5:00 PM Summary'}
             </span>
           </div>

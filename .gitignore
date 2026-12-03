@@ -2,6 +2,7 @@ node_modules/
 node_modules 3
 dist/
 out/
+videos/
 .DS_Store
 * 2.*
 * 2

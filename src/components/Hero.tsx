@@ -79,7 +79,7 @@ export function Hero({ lang, theme = 'dark', onNavigate }: HeroProps) {
                 : 'bg-[#E6E9EC]/80 border-[#E6E9EC] text-[#2F2F2F]'
             }`}
           >
-            <span className="w-2 h-2 rounded-full bg-[#36ECDE] animate-pulse" />
+            <span className={`w-2 h-2 rounded-full animate-pulse ${isDark ? 'bg-[#36ECDE]' : 'bg-[#0F766E]'}`} />
             <span className={`font-extrabold ${isDark ? 'text-white' : 'text-[#00203F]'}`}>
               {isAr ? 'عبر البحار للصناعات الغذائية (OFI)' : 'Overseas Food Industries (OFI)'}
             </span>
@@ -93,14 +93,18 @@ export function Hero({ lang, theme = 'dark', onNavigate }: HeroProps) {
         {/* Main Hero Headline */}
         <div className="text-center max-w-4xl mx-auto mb-8">
           <h1
-            className={`text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight sm:leading-none mb-5 font-arabic-heading ${
+            className={`text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-tight sm:leading-none mb-5 font-arabic-heading text-balance ${
               isDark ? 'text-white' : 'text-[#00203F]'
             }`}
           >
             {isAr ? (
               <>
                 مصنعكم يعمل آلياً في{' '}
-                <span className="text-[#36ECDE] underline decoration-[#36ECDE]/60 decoration-4 underline-offset-8">
+                <span
+                  className={`underline decoration-4 underline-offset-8 whitespace-nowrap inline-block ${
+                    isDark ? 'text-[#36ECDE] decoration-[#36ECDE]/60' : 'text-[#0F766E] decoration-[#0F766E]/50'
+                  }`}
+                >
                   8 محطات متوازية
                 </span>
                 <span
@@ -108,13 +112,19 @@ export function Hero({ lang, theme = 'dark', onNavigate }: HeroProps) {
                     isDark ? 'text-white/90' : 'text-[#00203F]'
                   }`}
                 >
-                  من 8:00 ص حتى 5:00 م — بدون إكسيل
+                  <span className="whitespace-nowrap inline-block">من 8:00 ص حتى 5:00 م</span>{' '}
+                  —{' '}
+                  <span className="whitespace-nowrap inline-block">بدون إكسيل</span>
                 </span>
               </>
             ) : (
               <>
                 Your Factory Automated in{' '}
-                <span className="text-[#36ECDE] underline decoration-[#36ECDE]/60 decoration-4 underline-offset-8">
+                <span
+                  className={`underline decoration-4 underline-offset-8 whitespace-nowrap inline-block ${
+                    isDark ? 'text-[#36ECDE] decoration-[#36ECDE]/60' : 'text-[#0F766E] decoration-[#0F766E]/50'
+                  }`}
+                >
                   8 Parallel Stops
                 </span>
                 <span
@@ -122,7 +132,9 @@ export function Hero({ lang, theme = 'dark', onNavigate }: HeroProps) {
                     isDark ? 'text-white/90' : 'text-[#00203F]'
                   }`}
                 >
-                  8:00 AM to 5:00 PM — Zero Excel
+                  <span className="whitespace-nowrap inline-block">8:00 AM to 5:00 PM</span>{' '}
+                  —{' '}
+                  <span className="whitespace-nowrap inline-block">Zero Excel</span>
                 </span>
               </>
             )}
@@ -136,7 +148,7 @@ export function Hero({ lang, theme = 'dark', onNavigate }: HeroProps) {
             {isAr ? (
               <>
                 نظام التشغيل والإدارة المتكامل{' '}
-                <strong className={isDark ? 'text-[#36ECDE]' : 'text-[#00203F]'}>OmniOS</strong>{' '}
+                <strong className={isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}>OmniOS</strong>{' '}
                 المُخصص لمصنع عبر البحار للصناعات الغذائية (OFI): يربط خطوط الإنتاج الخمسة، ويحوكم{' '}
                 <strong className={isDark ? 'text-white' : 'text-[#00203F]'}>8 إدارات = 8 محطات = 8 شاشات حية</strong>
                 ، مع استيراد كافة بياناتكم السابقة وملفات Excel فورياً بنقرة واحدة ودون إيقاف دقيقة واحدة من الإنتاج.
@@ -144,7 +156,7 @@ export function Hero({ lang, theme = 'dark', onNavigate }: HeroProps) {
             ) : (
               <>
                 The proprietary factory operating system{' '}
-                <strong className={isDark ? 'text-[#36ECDE]' : 'text-[#00203F]'}>OmniOS</strong>{' '}
+                <strong className={isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}>OmniOS</strong>{' '}
                 designed for Overseas Food Industries (OFI) in Al Rusayl: unifying all 5 production lines, governing{' '}
                 <strong className={isDark ? 'text-white' : 'text-[#00203F]'}>8 Departments = 8 Stops = 8 Live Screens</strong>
                 , and importing your previous Excel/CSV records instantly with zero downtime.
@@ -156,7 +168,11 @@ export function Hero({ lang, theme = 'dark', onNavigate }: HeroProps) {
           <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mt-8">
             <button
               onClick={() => onNavigate('workflow')}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm sm:text-base font-extrabold bg-[#36ECDE] text-[#00203F] hover:bg-[#25d8cb] transition-colors duration-150 shadow-[0_0_20px_rgba(54,236,222,0.35)] active:scale-98 cursor-pointer"
+              className={`inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm sm:text-base font-extrabold transition-colors duration-150 active:scale-98 cursor-pointer ${
+                isDark
+                  ? 'bg-[#36ECDE] text-[#00203F] hover:bg-[#25d8cb] shadow-[0_0_20px_rgba(54,236,222,0.35)]'
+                  : 'bg-[#0F766E] text-white hover:bg-[#115E59] shadow-md'
+              }`}
             >
               <span>{isAr ? 'استكشف الـ 8 محطات المتوازية (٨ ص–٥ م)' : 'Explore 8 Parallel Stops (8 AM–5 PM)'}</span>
               <ArrowIcon className="w-4 h-4" />
@@ -185,8 +201,8 @@ export function Hero({ lang, theme = 'dark', onNavigate }: HeroProps) {
         >
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-start">
             <div className="flex items-center gap-2 shrink-0">
-              <Factory className="w-4 h-4 text-[#36ECDE]" />
-              <span className={`text-xs font-bold uppercase ${isDark ? 'text-[#36ECDE]' : 'text-[#0B6B65]'}`}>
+              <Factory className={`w-4 h-4 ${isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}`} />
+              <span className={`text-xs font-bold uppercase ${isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}`}>
                 {isAr ? 'خطوط الإنتاج الخمسة المحكومة:' : '5 Governed Lines:'}
               </span>
             </div>
@@ -227,7 +243,7 @@ export function Hero({ lang, theme = 'dark', onNavigate }: HeroProps) {
                     </div>
                   </div>
 
-                  <div className="text-2xl sm:text-3xl font-black mb-2 kpi-value text-[#36ECDE]">
+                  <div className={`text-2xl sm:text-3xl font-black mb-2 kpi-value ${isDark ? 'text-[#36ECDE]' : 'text-[#0F766E]'}`}>
                     {kpi.value}
                   </div>
 
